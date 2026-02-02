@@ -1,0 +1,65 @@
+---
+title: "Project534 Diary"
+format: html
+author: "Sasivimol Sirijangkapattana"
+editor: visual
+---
+
+# Summary of work
+
+During this period, I focused on **Part D (Visualization)** of the project, which involved designing, implementing, and refining visualization functions within our R package. The main goal was to transform fragmented healthcare wait-time data into clear, interpretable, province-level visual summaries that align with the project’s overall motivation.
+
+------------------------------------------------------------------------
+
+### Initial attempt and challenges
+
+The **first draft of the visualization design was quite challenging** because the underlying data structure turned out to be much messier than expected. Although the StatCan tables appear similar conceptually, the actual structure of indicators, statistics, and labels varies significantly across tables and across years.
+
+In the first attempt, I designed a **single faceted plot** that combined many indicators into one figure. However, after integrating the cleaned and standardized data from **Part 3**, this design no longer aligned well with the data. The resulting plot was cluttered, difficult to interpret, and in some cases incompatible with the standardized format.
+
+![](images/first.png)
+
+As a result, the initial visualization approach did not effectively show useful or interpretable information.
+
+------------------------------------------------------------------------
+
+### Design revision and key decisions
+
+After inspecting the standardized data more carefully:
+
+-   **Shift from trend analysis to snapshot analysis**\
+    Initially, I planned to plot trends in waiting times across multiple years. However, after completing Part 1 and exploring the historical data, I realized that older years often use different indicator definitions and inconsistent structures. In addition, some historical data are outdated and not directly comparable.
+
+    ![](images/trendline.jpeg){width="333"}
+
+    \
+    To avoid misleading conclusions, I decided to focus on a **single-year snapshot (2024)**, where the data structure is consistent and most relevant.
+
+-   **Split one complex plot into multiple focused plots**\
+    Instead of forcing many indicators into one figure, I redesigned the visualization layer into **three separate plots**, each answering a clear question:
+
+    1.  How many people are affected by healthcare wait times in each province?
+    2.  How satisfied or dissatisfied are people with wait times across provinces?
+    3.  How long are people waiting to see a specialist across provinces?
+
+    So I implemented three reusable plotting functions:
+
+    -   A bar chart for the number of people affected by wait times.
+
+        ![](images/1plot ppl affected.png){width="478"}
+
+    -   A 100% stacked bar chart for satisfaction vs dissatisfaction.
+
+        ![](images/2satisfaction.png){width="609"}
+
+    -   A 100% stacked bar chart for wait-time duration categories.
+
+        ![](images/3wait time.png){width="613"}
+
+        For stacked bar charts, I chose to compute percentages manually using **“Number of persons”** rather than relying directly on pre-calculated percentage values. This ensures that each province’s bar sums to 100% and improves interpretability.
+
+------------------------------------------------------------------------
+
+### Related GitHub commits
+
+![](images/Screenshot 2026-02-02 151615.png){width="332"}
